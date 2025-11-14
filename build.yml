@@ -1,0 +1,12 @@
+steps:
+  - name: gcr.io/cloud-builders/gcloud
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        gcloud compute instances start build-vm --zone=us-central1-a
+        sleep 30
+        
+        gcloud compute ssh build-vm --zone=us-central1-a --command="python3 /path/to/main.py"
+        
+        gcloud compute instances stop build-vm --zone=us-central1-a
